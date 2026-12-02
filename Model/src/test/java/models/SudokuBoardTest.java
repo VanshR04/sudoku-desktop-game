@@ -15,6 +15,16 @@ import sudoku.model.solver.BacktrackingSudokuSolver;
 public class SudokuBoardTest {
 
     @Test
+    void testSetFieldUsesColumnThenRow() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+
+        board.setField(2, 5, 7);
+
+        assertEquals(7, board.getRow(5).getFields()[2].getValue());
+        assertEquals(0, board.getRow(2).getFields()[5].getValue());
+    }
+
+    @Test
     void testFillBoardCorrectness() {
         SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
 
