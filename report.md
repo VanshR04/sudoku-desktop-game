@@ -1,4 +1,4 @@
-# COMP 3350 Legacy Maintenance
+# COMP 3350 Sudoku Legacy Maintenance
 
 ## 1. Getting the System Running
 
@@ -95,8 +95,10 @@ I saw some technical debt during setup. The jOOQ generator in `JdbcDao/pom.xml` 
 
 The code follows some SOLID principles. For example, `BacktrackingSudokuSolver` has one main job: fill the board using Sudoku rules. That is an example of the single responsibility principle. The `SudokuBoard` constructor also takes a `SudokuSolver` interface, which supports dependency inversion. A caller can give the board a different solver. One exception is `SudokuBoard.clone()`, which creates a `BacktrackingSudokuSolver` directly. A cloned board would use that solver even if the original used a different one.
 
+I see the open-closed principle in how the game saves. Saving to a file and saving to the database each have their own class. Both use the same `saveSudokuGame()` method in `GameController`. If I wanted to add another way to save, I could make a new class and connect it to a button. The shared save method could stay the same.
+
 I think small changes would be manageable over time. I could test changes to the game rules in the Model module without opening the JavaFX app. Changes to database storage would take more care. `MainMenuController` checks for a specific DAO class, and the save and load code both need to agree on where the database lives. I would use the existing JUnit tests as a starting point and add a test that saves, lists, and loads a game before changing the database setup.
 
-I would improve the project in small steps. I would start by keeping the build versions consistent and putting the database path in one place. I would then check that old saved games still load and that new games can be saved. The existing split between the model, the screen, and storage gives each change a clear place to start. A major refactor would make it harder to tell which change caused a problem if the app stopped working.
+I would improve the project in small steps. I would start by keeping the build versions consistent and putting the database path in one place. I would then check that old saved games still load and that new games can be saved. The existing split between the model, the screen, and storage gives each change a clear and separate place to start. A major refactor would make it harder to tell which change caused a problem if the app stopped working.
 
-I would also put `MainMenuController` and `GameController` in their own `controller` package inside the `View` module. This would make it easier to find the code that handles clicks and other actions. After moving the classes, I would open the main menu and start a game to check that both screens still work.
+I would also put `MainMenuController` and `GameController` in their own `controller` package inside the `View` module. This would make it easier to find the code that handles clicks and other actions. After moving the classes, I would run the game to check that it still works.
