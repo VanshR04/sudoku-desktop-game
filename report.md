@@ -1,16 +1,18 @@
-# COMP 3350 Sudoku Legacy Maintenance
+# COMP 3350 Sudoku Legacy Report
 
 My forked Github repository : https://github.com/VanshR04/sudoku-desktop-game
 
 ## 1. Getting the System Running
 
-I installed Java 21 and downloaded the Apache Maven binary ZIP. I updated the Windows system variables so Command Prompt could find the `mvn` command.
+I used Windows 11 and VS Code. I installed Oracle JDK 21.0.13.1 and downloaded the Apache Maven 3.10.2 binary ZIP. I set `JAVA_HOME` to the JDK folder and added Maven's `bin` folder to `Path`. I opened a new Command Prompt and ran `java -version` and `mvn -version` to check that Maven was using Java 21.
 
-When I ran `mvn install`, I got the following error.
+I checked the README for the build steps and ran `mvn install` from the project folder. The build failed in the `JdbcDao` module.
 
 <img src="image.png" alt="Error from the first Maven build" width="480">
 
-Some generated files used jOOQ 3.21, but the project compiled with jOOQ 3.19.9. I set the jOOQ generator version in `JdbcDao/pom.xml` to 3.19.9 so the two versions matched. After that, the project built successfully.
+I read the compiler errors and saw `VERSION_3_21` in the error. I checked the root `pom.xml` and saw that the project used jOOQ 3.19.9. The generator under `build` in `JdbcDao/pom.xml` had no version set. I set it to 3.19.9 so it matched the library, then ran `mvn clean install` to rebuild with fresh generated files.
+
+I also had to fix a resource issue in the JDBC tests, which I explain in Section 4. After the build passed, I launched the app from the project folder with `mvn javafx:run -pl View`. The screenshots below show the build and the app running.
 
 <img src="image-1.png" alt="Screenshot taken after fixing the jOOQ version" width="560">
 
@@ -78,6 +80,8 @@ This is a unit test because it checks the board in memory without opening the ap
 I ran the new test on its own, and it passed.
 
 <img src="image-6.png" alt="Maven output showing the new unit test passed" width="480">
+
+I did not find any UI tests. Adding one could check that when I select a square and type a number, the number appears in that square. This would help catch bugs after changing the game screen.
 
 ## 5. Identifying a Maintenance Opportunity
 
