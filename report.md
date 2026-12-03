@@ -1,5 +1,7 @@
 # COMP 3350 Sudoku Legacy Maintenance
 
+My forked Github repository : https://github.com/VanshR04/sudoku-desktop-game
+
 ## 1. Getting the System Running
 
 I installed Java 21 and downloaded the Apache Maven binary ZIP. I updated the Windows system variables so Command Prompt could find the `mvn` command.
